@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+ <!-- LinkLens Mini Project: frontend-only demonstration (HTML + CSS + JavaScript). -->
+ <head>
+  <!-- Page metadata, title and external stylesheet. -->
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   LinkLens | Check before you click
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <!-- Desktop introduction, phone frame and app screens live below. -->
+  <div class="layout">
+   <aside class="desktop">
+    <div class="logo-block">
+     <img alt="LinkLens logo" src="images/logo.png"/>
+     <div>
+      Link
+      <span>
+       Lens
+      </span>
+     </div>
+    </div>
+    <div class="kicker desktop-kicker-gap">
+     EEI4370 · MINI PROJECT PROTOTYPE
+    </div>
+    <h1>
+     Think twice.
+     <br/>
+     Click
+     <span class="headline-blue">
+      wise.
+     </span>
+    </h1>
+    <p>
+     A friendly privacy assistant for everyday smartphone users. Check messages, understand warning signs, and learn what to do next.
+    </p>
+    <div class="dlist">
+     <b>
+      ✓
+     </b>
+     Understand why a link looks risky
+    </div>
+    <div class="dlist">
+     <b>
+      ✓
+     </b>
+     Protect passwords, OTPs and bank details
+    </div>
+    <div class="dlist">
+     <b>
+      ✓
+     </b>
+     Get simple, practical advice
+    </div>
+    <div class="pill">
+     Interactive student demonstration · no real scanning service
+    </div>
+   </aside>
+   <div class="phone-wrap">
+    <div class="phone">
+     <div class="camera">
+     </div>
+     <div class="status">
+      <span>
+       9:41
+      </span>
+      <span>
+       ◆ ᴡɪꜰɪ ▰
+      </span>
+     </div>
+     <!-- SCREEN: Welcome screen: first page displayed when website opens. -->
+     <section class="screen active" id="welcome">
+      <div class="intro">
+       <div class="orb">
+       </div>
+       <div class="brand welcome-brand-layer">
+        <img alt="LinkLens logo" src="images/logo.png">
+         <span class="welcome-word-white">
+          Link
+          <span class="welcome-word-mint">
+           Lens
+          </span>
+         </span>
+        </img>
+       </div>
+       <div class="art">
+        <img alt="LinkLens logo" src="images/logo.png"/>
+       </div>
+       <div class="eyebrow welcome-eyebrow-mint">
+        YOUR DIGITAL SAFETY COMPANION
+       </div>
+       <h2>
+        See the risk.
+        <br/>
+        Stay protected.
+       </h2>
+       <div class="desc">
+        Understand suspicious links and messages before sharing your personal information.
+       </div>
+       <div class="intro-footer">
+        <button class="btn" onclick="go('signup')">
+         Get started →
+        </button>
+        <button class="secondary" onclick="go('login')">
+         I already have an account
+        </button>
+        <button class="secondary" onclick="enterGuest()">
+         Continue without an account
+        </button>
+       </div>
+      </div>
+     </section>
+     <!-- SCREEN: Sign-up form: UI demonstration only; no user account is saved. -->
+     <section class="screen" id="signup">
+      <div class="auth">
+       <button class="back" onclick="go('welcome')">
+        ‹
+       </button>
+       <div class="authbrand">
+        <img alt="LinkLens logo" src="images/logo.png"/>
+        <div class="name">
+         Link
+         <span>
+          Lens
+         </span>
+        </div>
+       </div>
+       <h2>
+        Create your account
+       </h2>
+       <p>
+        A demo account screen for the planned product. Please use made-up sample details only.
+       </p>
+       <form id="signupForm" onsubmit="demoAuth(event,'signup')">
+        <label class="label" for="full">
+         Full name
+        </label>
+        <input autocomplete="off" class="field" id="full" placeholder="e.g. Alex Perera" required=""/>
+        <label class="label" for="signemail">
+         Email address
+        </label>
+        <input autocomplete="off" class="field" id="signemail" placeholder="example@sample.test" required="" type="email"/>
+        <label class="label" for="signpass">
+         Demo password
+        </label>
+        <input autocomplete="new-password" class="field" id="signpass" minlength="6" placeholder="Use a made-up password" required="" type="password"/>
+        <label class="checkboxline">
+         <input required="" type="checkbox"/>
+         I understand this is a prototype, not a real account.
+        </label>
+        <button class="btn" type="submit">
+         Create demo account →
+        </button>
+       </form>
+       <div class="authbottom">
+        Already have an account?
+        <button onclick="go('login')">
+         Log in
+        </button>
+       </div>
+       <div class="linegap">
+        or
+       </div>
+       <button class="guest" onclick="enterGuest()">
+        Explore safely as a guest
+       </button>
+      </div>
+     </section>
+     <!-- SCREEN: Login form: UI demonstration only; no real authentication. -->
+     <section class="screen" id="login">
+      <div class="auth">
+       <button class="back" onclick="go('welcome')">
+        ‹
+       </button>
+       <div class="authbrand">
+        <img alt="LinkLens logo" src="images/logo.png"/>
+        <div class="name">
+         Link
+         <span>
+          Lens
+         </span>
+        </div>
+       </div>
+       <h2>
+        Welcome back!
+       </h2>
+       <p>
+        Log in to explore the demo. Use sample details only; nothing is sent or stored.
+       </p>
+       <form id="loginForm" onsubmit="demoAuth(event,'login')">
+        <label class="label" for="loginemail">
+         Email address
+        </label>
+        <input autocomplete="off" class="field" id="loginemail" placeholder="example@sample.test" required="" type="email"/>
+        <label class="label" for="loginpass">
+         Demo password
+        </label>
+        <input autocomplete="off" class="field" id="loginpass" placeholder="Made-up password only" required="" type="password"/>
+        <div class="forgot-note-align">
+         <small class="forgot-note-muted">
+          Forgot password? (future version)
+         </small>
+        </div>
+        <button class="btn" type="submit">
+         Log in to demo →
+        </button>
+       </form>
+       <div class="authbottom">
+        New to LinkLens?
+        <button onclick="go('signup')">
+         Sign up
+        </button>
+       </div>
+       <div class="linegap">
+        or
+       </div>
+       <button class="guest" onclick="enterGuest()">
+        Continue without signing in
+       </button>
+      </div>
+     </section>
+     <!-- SCREEN: Home screen: buttons for the project features. -->
+     <section class="screen" id="home">
+      <div class="header">
+       <div class="brand">
+        <img alt="LinkLens logo" src="images/logo.png"/>
+        Link
+        <span>
+         Lens
+        </span>
+       </div>
+       <button class="round" onclick="go('profile')" title="Your profile">
+        ☻
+       </button>
+      </div>
+      <div class="greet">
+       Hello, welcome back 👋
+      </div>
+      <h1 class="title home-title-size">
+       Your safety starts here.
+      </h1>
+      <div class="hero">
+       <div class="eyebrow">
+        STAY ONE STEP AHEAD
+       </div>
+       <h2>
+        Check before
+        <br/>
+        you click.
+       </h2>
+       <p>
+        Find warning signs in suspicious messages and links — in simple language.
+       </p>
+       <button class="cta-light" onclick="go('check')">
+        Start a safety check →
+       </button>
+      </div>
+      <div class="section-heading">
+       What would you like to do?
+       <small>
+        4 tools
+       </small>
+      </div>
+      <div class="features">
+       <button class="feature" onclick="go('check');mode('message')">
+        <span class="bubble">
+         ▤
+        </span>
+        <strong>
+         Check a message
+        </strong>
+        <p>
+         SMS, email or chat
+        </p>
+       </button>
+       <button class="feature" onclick="go('check');mode('url')">
+        <span class="bubble">
+         ⌕
+        </span>
+        <strong>
+         Check a link
+        </strong>
+        <p>
+         Inspect a URL
+        </p>
+       </button>
+       <button class="feature" onclick="go('learn')">
+        <span class="bubble">
+         ✦
+        </span>
+        <strong>
+         Learn about scams
+        </strong>
+        <p>
+         Small, easy lessons
+        </p>
+       </button>
+       <button class="feature" onclick="go('help')">
+        <span class="bubble">
+         ♡
+        </span>
+        <strong>
+         Need help now?
+        </strong>
+        <p>
+         Simple next steps
+        </p>
+       </button>
+      </div>
+      <div class="tip">
+       🔐
+       <div>
+        <b>
+         Quick privacy tip
+        </b>
+        Never share OTP codes or passwords through unexpected messages.
+       </div>
+      </div>
+     </section>
+     <!-- SCREEN: Checker screen: users type or paste a suspicious message or URL. -->
+     <section class="screen" id="check">
+      <div class="backrow">
+       <button class="back" onclick="go('home')">
+        ‹
+       </button>
+       <h2>
+        Safety check
+       </h2>
+      </div>
+      <div class="eyebrow">
+       CHECK BEFORE YOU CLICK
+      </div>
+      <h1 class="title">
+       Is this message safe?
+      </h1>
+      <p class="subtitle">
+       Paste the suspicious text or link below. We will explain the warning signs we notice.
+      </p>
+      <div class="mode">
+       <button class="chosen" id="modeMessage" onclick="mode('message')">
+        ▤ Message
+       </button>
+       <button id="modeUrl" onclick="mode('url')">
+        ⌕ Website link
+       </button>
+      </div>
+      <label class="label" for="scanInput" id="inputLabel">
+       Suspicious message
+      </label>
+      <textarea class="entry" id="scanInput" placeholder="Paste a message here, without opening the link...">Urgent! Your bank account will be blocked. Verify password and OTP at https://bank-verify.example/now</textarea>
+      <div class="helper">
+       🔒 Remove real names, phone numbers, passwords and OTPs first. This demo keeps input on your device.
+      </div>
+      <div class="section-heading sample-section-gap">
+       Try a sample
+      </div>
+      <div class="samples">
+       <button class="sample" onclick="example(0)">
+        Bank alert
+       </button>
+       <button class="sample" onclick="example(1)">
+        Prize message
+       </button>
+       <button class="sample" onclick="example(2)">
+        Delivery
+       </button>
+       <button class="sample" onclick="example(3)">
+        Normal text
+       </button>
+      </div>
+      <button class="btn" onclick="check()">
+       ⌕ Analyze warning signs
+      </button>
+      <div class="tip">
+       🛡
+       <div>
+        <b>
+         Privacy by design
+        </b>
+        No external URL is opened. This is a local rule-based student demo.
+       </div>
+      </div>
+     </section>
+     <!-- SCREEN: Result screen: displays locally calculated sample risk results. -->
+     <section class="screen" id="result">
+      <div class="backrow">
+       <button class="back" onclick="go('check')">
+        ‹
+       </button>
+       <h2>
+        Your check result
+       </h2>
+      </div>
+      <div class="eyebrow">
+       UNDERSTAND THE RISK
+      </div>
+      <h1 class="title">
+       Here's what we noticed.
+      </h1>
+      <p class="subtitle">
+       The result helps you decide your next step; it cannot guarantee that a website is safe.
+      </p>
+      <div class="alert" id="riskBox">
+       <div class="eyebrow result-eyebrow-neutral">
+        ⚠ MESSAGE ANALYSIS
+       </div>
+       <div class="risk red" id="riskName">
+        High risk
+       </div>
+       <p id="riskCaption">
+        Multiple common phishing warning signs were found.
+       </p>
+      </div>
+      <div class="tile">
+       <h3>
+        Why was it flagged?
+       </h3>
+       <div id="reasonList">
+        <div class="reason">
+         <i>
+          !
+         </i>
+         It requests sensitive information.
+        </div>
+       </div>
+      </div>
+      <div class="tile">
+       <h3>
+        What information may be exposed?
+       </h3>
+       <div class="chips" id="dataChips">
+        <span class="chip">
+         Password
+        </span>
+        <span class="chip">
+         OTP
+        </span>
+       </div>
+      </div>
+      <div class="advice">
+       <b>
+        ✓ What should I do next?
+       </b>
+       <p id="safeNext">
+        Do not use the link. Contact the organization through its official app or a trusted phone number.
+       </p>
+      </div>
+      <button class="btn soft" onclick="go('help')">
+       I already clicked the link →
+      </button>
+      <button class="btn outline check-again-gap" onclick="go('check')">
+       Check another message
+      </button>
+      <p class="notice">
+       Student prototype only. URL reputation and domain ownership are not verified by a live service.
+      </p>
+     </section>
+     <!-- SCREEN: Help screen: safety steps after a suspicious message. -->
+     <section class="screen" id="help">
+      <div class="backrow">
+       <button class="back" onclick="go('home')">
+        ‹
+       </button>
+       <h2>
+        What should I do?
+       </h2>
+      </div>
+      <div class="eyebrow">
+       DON'T PANIC — TAKE ACTION
+      </div>
+      <h1 class="title">
+       Already clicked a link?
+      </h1>
+      <p class="subtitle">
+       If you shared details on a suspicious site, these steps can help reduce the risk.
+      </p>
+      <div class="alert yellow">
+       <div class="eyebrow">
+        IMPORTANT REMINDER
+       </div>
+       <div class="risk orange help-warning-size">
+        You can still protect yourself
+       </div>
+       <p>
+        Use the real company's app or website, not the message link.
+       </p>
+      </div>
+      <div class="step">
+       <span class="number">
+        1
+       </span>
+       <div>
+        <strong>
+         Stop using the suspicious page
+        </strong>
+        <p>
+         Close it. Do not download files or share any more personal information.
+        </p>
+       </div>
+      </div>
+      <div class="step">
+       <span class="number">
+        2
+       </span>
+       <div>
+        <strong>
+         Change affected passwords
+        </strong>
+        <p>
+         Use a trusted website or app. Change reused passwords and enable MFA where available.
+        </p>
+       </div>
+      </div>
+      <div class="step">
+       <span class="number">
+        3
+       </span>
+       <div>
+        <strong>
+         Contact your bank when needed
+        </strong>
+        <p>
+         If banking details were exposed, call the bank through a known official number.
+        </p>
+       </div>
+      </div>
+      <div class="step">
+       <span class="number">
+        4
+       </span>
+       <div>
+        <strong>
+         Review and report
+        </strong>
+        <p>
+         Check accounts for unusual activity. Save evidence and report the suspicious message.
+        </p>
+       </div>
+      </div>
+      <button class="btn" onclick="go('learn')">
+       Learn to spot scams →
+      </button>
+     </section>
+     <!-- SCREEN: Awareness screen: scam lessons and an example quiz. -->
+     <section class="screen" id="learn">
+      <div class="backrow">
+       <button class="back" onclick="go('home')">
+        ‹
+       </button>
+       <h2>
+        Learn &amp; protect
+       </h2>
+      </div>
+      <div class="eyebrow">
+       SMALL LESSONS, SMART CHOICES
+      </div>
+      <h1 class="title">
+       Spot the signs.
+      </h1>
+      <p class="subtitle">
+       Common tricks used in suspicious messages, explained in a simple way.
+      </p>
+      <div class="lesson">
+       <div class="em">
+        🏦
+       </div>
+       <div>
+        <b>
+         Fake banking alerts
+        </b>
+        <p>
+         A message claims your account will close and asks you to sign in quickly.
+        </p>
+       </div>
+      </div>
+      <div class="lesson">
+       <div class="em">
+        🎁
+       </div>
+       <div>
+        <b>
+         Unexpected prizes
+        </b>
+        <p>
+         Be careful when a message promises money but asks for card details.
+        </p>
+       </div>
+      </div>
+      <div class="lesson">
+       <div class="em">
+        📦
+       </div>
+       <div>
+        <b>
+         Parcel delivery texts
+        </b>
+        <p>
+         Check delivery status using the real app or the courier's official site.
+        </p>
+       </div>
+      </div>
+      <div class="quiz">
+       <div class="eyebrow">
+        QUICK QUIZ · 1 QUESTION
+       </div>
+       <h4>
+        Which action is safer?
+       </h4>
+       <p>
+        You receive a text saying your account will close today, with a sign-in link.
+       </p>
+       <button onclick="quiz(false)">
+        A. Click the link and sign in now
+       </button>
+       <button onclick="quiz(true)">
+        B. Open the bank's official app yourself
+       </button>
+       <div id="quizFeedback">
+       </div>
+      </div>
+      <button class="btn soft" onclick="go('check')">
+       Try checking a message →
+      </button>
+     </section>
+     <!-- SCREEN: Profile and accessibility settings (demo only). -->
+     <section class="screen" id="profile">
+      <div class="backrow">
+       <button class="back" onclick="go('home')">
+        ‹
+       </button>
+       <h2>
+        My profile
+       </h2>
+      </div>
+      <div class="eyebrow">
+       YOUR PREFERENCES
+      </div>
+      <h1 class="title">
+       Make LinkLens yours.
+      </h1>
+      <div class="profilecard">
+       <div class="avatar">
+        ☺
+       </div>
+       <div>
+        <strong id="profileTitle">
+         Guest explorer
+        </strong>
+        <small id="profileSub">
+         No account needed to check messages
+        </small>
+       </div>
+      </div>
+      <div class="section-heading">
+       Accessibility &amp; language
+      </div>
+      <button class="option" onclick="toast('English is available in this demo. Sinhala and Tamil are future versions.')">
+       🌍 Language
+       <span>
+        English ▾
+       </span>
+      </button>
+      <button class="option" onclick="toggleLarge()">
+       🔎 Large text
+       <span id="textModeLabel">
+        Off ○
+       </span>
+      </button>
+      <button class="option" onclick="toast('Voice warnings are planned for a future version.')">
+       🔊 Voice warnings
+       <span>
+        Planned ↗
+       </span>
+      </button>
+      <div class="section-heading">
+       Privacy controls
+      </div>
+      <div class="option">
+       🛡 Data history
+       <span>
+        Not stored ✓
+       </span>
+      </div>
+      <div class="option">
+       ☁ Cloud sync
+       <span>
+        Not enabled ✓
+       </span>
+      </div>
+      <div class="tip">
+       💡
+       <div>
+        <b>
+         Why guest access?
+        </b>
+        Users can check messages without sharing extra personal information.
+       </div>
+      </div>
+      <button class="btn outline" onclick="logout()">
+       Return to welcome screen
+      </button>
+     </section>
+     <div class="tabbar" id="tabs">
+      <button class="tab" data-id="home" onclick="go('home')">
+       <span>
+        ⌂
+       </span>
+       Home
+      </button>
+      <button class="tab" data-id="check" onclick="go('check')">
+       <span>
+        ⌕
+       </span>
+       Check
+      </button>
+      <button class="tab" data-id="learn" onclick="go('learn')">
+       <span>
+        ▤
+       </span>
+       Learn
+      </button>
+      <button class="tab" data-id="profile" onclick="go('profile')">
+       <span>
+        ☺
+       </span>
+       Profile
+      </button>
+     </div>
+     <div class="toast" id="toast">
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- App interactions and example risk checking are in script.js. -->
+  <script src="script.js">
+  </script>
+ </body>
+</html>
+

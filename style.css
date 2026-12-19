@@ -1,0 +1,1074 @@
+/*
+  LinkLens - style.css
+  This file controls the appearance of the frontend website.
+  HTML structure: index.html
+  JavaScript interactions: script.js
+  No backend or database is connected in this demo.
+*/
+
+/* ========== MAIN THEME: named colour values, border sizes. ========== */
+:root {
+  --ink: #102445;
+  --navy: #071e3e;
+  --blue: #2968f0;
+  --blue2: #5c93ff;
+  --teal: #0da58e;
+  --mint: #c7fae8;
+  --muted: #74829b;
+  --bg: #f5f8fc;
+  --stroke: #e5ebf4;
+  --light: #edf3ff;
+  --rose: #d94757;
+  --rosebg: #fff2f3;
+  --amber: #b87817;
+  --amberbg: #fff7e8;
+  --radius: 19px;
+}
+
+/* ========== GLOBAL: consistent element sizing and page defaults. ========== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: Inter,"Segoe UI",Arial,sans-serif;
+}
+
+body {
+  background: linear-gradient(130deg,#eaf4fc,#f0f6ff 45%,#e5fff7);
+  margin: 0;
+  color: var(--ink);
+}
+
+button,input,textarea,select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible {
+  outline: 3px solid #83b0ff;
+  outline-offset: 2px;
+}
+
+/* ========== MAIN LAYOUT: desktop text panel and phone preview. ========== */
+.layout {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 55px;
+  padding: 25px;
+}
+
+.desktop {
+  width: 360px;
+}
+
+.desktop h1 {
+  font-size: 48px;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin: 13px 0;
+}
+
+.desktop p {
+  color: #596d88;
+  line-height: 1.65;
+}
+
+.desktop .kicker {
+  font-size: 12px;
+  letter-spacing: 1.9px;
+  font-weight: 800;
+  color: #2363b5;
+}
+
+.desktop .logo-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #0c2851;
+  font-weight: 850;
+  font-size: 27px;
+}
+
+.desktop .logo-block img {
+  width: 66px;
+  height: 66px;
+  object-fit: contain;
+}
+
+.desktop .logo-block span {
+  color: var(--blue);
+}
+
+.desktop .dlist {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0;
+  color: #4b6685;
+}
+
+.desktop .dlist b {
+  background: #d6f7e9;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: #0d816b;
+}
+
+.desktop .pill {
+  display: inline-flex;
+  padding: 9px 13px;
+  background: #fff;
+  border: 1px solid #d7e4f4;
+  border-radius: 40px;
+  font-size: 12px;
+  color: #536985;
+  font-weight: 700;
+}
+
+/* ========== PHONE PREVIEW: rounded device container. ========== */
+.phone-wrap {
+  padding: 10px;
+  background: #162b49;
+  border-radius: 44px;
+  box-shadow: 0 18px 35px #19396142,0 38px 90px #34619a20;
+}
+
+.phone {
+  width: 390px;
+  height: 844px;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 36px;
+  position: relative;
+}
+
+.status {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 25px 0;
+  font-size: 12px;
+  font-weight: 800;
+  position: relative;
+  z-index: 2;
+}
+
+.camera {
+  height: 17px;
+  width: 89px;
+  border-radius: 0 0 13px 13px;
+  background: #17273c;
+  position: absolute;
+  top: 0;
+  left: calc(50% - 44px);
+}
+
+/* ========== APP SCREENS: only the active screen is shown. ========== */
+.screen {
+  height: calc(100% - 30px);
+  display: none;
+  overflow-y: auto;
+  padding: 17px 23px 100px;
+  scrollbar-width: none;
+}
+
+.screen::-webkit-scrollbar {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* ========== BRANDING: LinkLens title and extracted logo image. ========== */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 850;
+  font-size: 23px;
+  letter-spacing: -.9px;
+}
+
+.brand img {
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
+}
+
+.brand span {
+  color: var(--blue);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.round {
+  border: none;
+  background: #f0f4fb;
+  border-radius: 14px;
+  width: 43px;
+  height: 43px;
+  font-size: 23px;
+  color: #486382;
+}
+
+.greet {
+  font-size: 13px;
+  color: #7386a0;
+  font-weight: 600;
+}
+
+.title {
+  font-size: 27px;
+  font-weight: 850;
+  letter-spacing: -.8px;
+  line-height: 1.12;
+  margin: 10px 0;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.58;
+  margin: 4px 0 22px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 10px;
+  font-weight: 850;
+  color: var(--blue);
+}
+
+/* ========== HOME SCREEN: welcome panel and call-to-action. ========== */
+.hero {
+  background: linear-gradient(140deg,#092a59 1%,#1761c1 70%,#2089ba);
+  border-radius: 26px;
+  padding: 27px 23px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.hero::after {
+  content: "";
+  width: 185px;
+  height: 185px;
+  border: 1px solid #ffffff33;
+  border-radius: 50%;
+  position: absolute;
+  right: -84px;
+  top: 3px;
+  box-shadow: 0 0 0 25px #ffffff0a,0 0 0 58px #ffffff0a;
+}
+
+.hero .eyebrow {
+  color: #aaf9e5;
+}
+
+.hero h2 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  line-height: 1.04;
+  margin: 12px 0;
+}
+
+.hero p {
+  font-size: 12px;
+  max-width: 235px;
+  color: #d9ebff;
+  line-height: 1.6;
+  margin: 0 0 23px;
+}
+
+.hero .cta-light {
+  background: #fff;
+  color: #19458c;
+  border: 0;
+  border-radius: 13px;
+  padding: 12px 17px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* ========== HOME FEATURES: quick navigation cards and tip. ========== */
+.section-heading {
+  font-size: 15px;
+  font-weight: 850;
+  margin: 19px 0 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-heading small {
+  font-size: 11px;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+
+.feature {
+  border: 1px solid var(--stroke);
+  border-radius: 19px;
+  padding: 16px 13px;
+  text-align: left;
+  background: #fff;
+  min-height: 119px;
+  box-shadow: 0 4px 13px #193b6508;
+}
+
+.feature .bubble {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  width: 38px;
+  background: #e9f0ff;
+  color: var(--blue);
+  border-radius: 13px;
+  font-size: 19px;
+  margin-bottom: 11px;
+}
+
+.feature strong {
+  display: block;
+  font-size: 12.5px;
+}
+
+.feature p {
+  font-size: 11px;
+  line-height: 1.25;
+  color: #8491a4;
+  margin: 5px 0;
+}
+
+.tip {
+  background: #eafaf5;
+  border: 1px solid #ccefe2;
+  border-radius: 15px;
+  padding: 14px;
+  display: flex;
+  gap: 11px;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 17px;
+  color: #216957;
+}
+
+.tip b {
+  display: block;
+  color: #15594b;
+}
+
+/* ========== BOTTOM NAVIGATION: Home, Check, Learn and Profile. ========== */
+.tabbar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 74px;
+  background: #fff;
+  border-top: 1px solid #e5eaf1;
+  display: none;
+  justify-content: space-around;
+  align-items: center;
+  padding-bottom: 10px;
+  z-index: 20;
+}
+
+.tabbar.visible {
+  display: flex;
+}
+
+.tab {
+  border: none;
+  background: transparent;
+  color: #9baac0;
+  font-size: 10px;
+  font-weight: 800;
+  display: grid;
+  gap: 3px;
+  place-items: center;
+  width: 62px;
+}
+
+.tab span {
+  font-size: 22px;
+}
+
+.tab.selected {
+  color: #2369e9;
+}
+
+/* ========== COMMON UI: back button and page heading. ========== */
+.backrow {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.back {
+  border: 1px solid var(--stroke);
+  background: #fff;
+  width: 39px;
+  height: 39px;
+  border-radius: 13px;
+  font-size: 24px;
+  color: #506784;
+}
+
+.backrow h2 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -.5px;
+}
+
+/* ========== CHECKER INPUT: switches between message and URL mode. ========== */
+.mode {
+  background: #f0f4fb;
+  padding: 5px;
+  display: flex;
+  gap: 3px;
+  border-radius: 13px;
+  margin: 19px 0;
+}
+
+.mode button {
+  border: 0;
+  background: transparent;
+  padding: 11px 6px;
+  border-radius: 10px;
+  flex: 1;
+  font-size: 12px;
+  font-weight: 800;
+  color: #8190a4;
+}
+
+.mode button.chosen {
+  background: #fff;
+  box-shadow: 0 2px 10px #10244514;
+  color: #225dd7;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 800;
+  display: block;
+  margin: 14px 0 9px;
+}
+
+.entry,.field {
+  width: 100%;
+  border: 1px solid #dfe7f3;
+  background: #f9fbff;
+  border-radius: 15px;
+  padding: 15px;
+  outline: none;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.entry {
+  resize: vertical;
+  min-height: 139px;
+  line-height: 1.55;
+}
+
+.field {
+  height: 50px;
+}
+
+.helper {
+  font-size: 11px;
+  line-height: 1.55;
+  color: #8593a8;
+  margin-top: 8px;
+}
+
+.samples {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.sample {
+  border: none;
+  border-radius: 100px;
+  padding: 9px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #1856b2;
+  background: #eaf2ff;
+}
+
+/* ========== BUTTONS: primary and secondary styles. ========== */
+.btn {
+  width: 100%;
+  border: 0;
+  background: linear-gradient(110deg,#1d57d2,#347dff);
+  border-radius: 14px;
+  color: white;
+  padding: 16px;
+  font-weight: 850;
+  font-size: 13px;
+  margin-top: 20px;
+  box-shadow: 0 10px 20px #2363e62c;
+}
+
+.btn.soft {
+  background: #ecf2ff;
+  color: #235bc7;
+  box-shadow: none;
+}
+
+.btn.outline {
+  background: #fff;
+  border: 1px solid #dbe5f4;
+  color: #2155af;
+  box-shadow: none;
+}
+
+/* ========== RISK RESULTS: coloured warning states and explanations. ========== */
+.alert {
+  border-radius: 19px;
+  padding: 20px;
+  margin: 18px 0;
+  border: 1px solid #ffcdd1;
+  background: var(--rosebg);
+}
+
+.alert.yellow {
+  border-color: #ffdfac;
+  background: var(--amberbg);
+}
+
+.alert.green {
+  border-color: #c5eadd;
+  background: #ecfcf5;
+}
+
+.alert .risk {
+  font-size: 24px;
+  font-weight: 850;
+  margin: 7px 0;
+}
+
+.alert .risk.red {
+  color: #b93145;
+}
+
+.alert .risk.orange {
+  color: #a36b17;
+}
+
+.alert .risk.green {
+  color: #137c60;
+}
+
+.alert p {
+  font-size: 12px;
+  color: #68788d;
+  line-height: 1.55;
+  margin: 5px 0;
+}
+
+/* ========== RESULT DETAILS: reason boxes, privacy information and advice. ========== */
+.tile {
+  border: 1px solid var(--stroke);
+  border-radius: 18px;
+  padding: 16px;
+  margin: 13px 0;
+  background: #fff;
+}
+
+.tile h3 {
+  font-size: 13px;
+  margin: 0 0 14px;
+}
+
+.tile p {
+  font-size: 12px;
+  line-height: 1.58;
+  color: #77859b;
+}
+
+.reason {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 10px 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #5e708a;
+}
+
+.reason i {
+  font-style: normal;
+  color: #e5a132;
+  background: #fff7e7;
+  border-radius: 9px;
+  padding: 2px 7px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chip {
+  background: #fff1f2;
+  color: #a63e51;
+  font-size: 11px;
+  padding: 8px 9px;
+  border-radius: 10px;
+  font-weight: 800;
+}
+
+.advice {
+  background: #edf9f7;
+  border-radius: 17px;
+  padding: 17px;
+  margin-top: 13px;
+}
+
+.advice b {
+  font-size: 13px;
+  color: #176d64;
+}
+
+.advice p {
+  font-size: 12px;
+  color: #527e7a;
+  line-height: 1.5;
+}
+
+.notice {
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #8795a7;
+  margin-top: 15px;
+}
+
+/* ========== HELP GUIDE: safety steps after clicking a suspicious link. ========== */
+.step {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--stroke);
+}
+
+.step .number {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #e8efff;
+  color: #2866df;
+  font-weight: 850;
+  flex-shrink: 0;
+}
+
+.step strong {
+  font-size: 12.5px;
+}
+
+.step p {
+  color: #8491a5;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 5px 0;
+}
+
+/* ========== LEARNING: scam information and quiz card. ========== */
+.lesson {
+  display: flex;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid var(--stroke);
+  border-radius: 17px;
+  margin: 12px 0;
+}
+
+.lesson .em {
+  font-size: 21px;
+  background: #edf3ff;
+  border-radius: 13px;
+  height: 45px;
+  width: 45px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.lesson b {
+  font-size: 12.5px;
+}
+
+.lesson p {
+  font-size: 11px;
+  color: #8191a7;
+  line-height: 1.4;
+  margin: 5px 0;
+}
+
+.quiz {
+  background: #eef8ff;
+  border-radius: 18px;
+  padding: 17px;
+  margin-top: 17px;
+}
+
+.quiz h4 {
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.quiz p {
+  font-size: 11px;
+  line-height: 1.55;
+  color: #647e94;
+}
+
+.quiz button {
+  display: block;
+  border: 1px solid #dbe9fb;
+  background: #fff;
+  border-radius: 11px;
+  width: 100%;
+  margin: 7px 0;
+  text-align: left;
+  padding: 10px;
+  font-size: 11px;
+}
+
+.quiz #quizFeedback {
+  font-size: 12px;
+  font-weight: 750;
+  color: #206a62;
+  margin-top: 12px;
+}
+
+/* ========== LOGIN / SIGN-UP: forms are visual demo only. ========== */
+.auth {
+  background: linear-gradient(180deg,#edf5ff 0%,white 46%);
+  margin: -17px -23px -100px;
+  padding: 18px 26px 80px;
+  min-height: 800px;
+}
+
+.authbrand {
+  display: grid;
+  justify-items: center;
+  margin: 38px auto 23px;
+}
+
+.authbrand img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.authbrand .name {
+  font-size: 29px;
+  font-weight: 850;
+  letter-spacing: -1.4px;
+}
+
+.authbrand .name span {
+  color: #2767ec;
+}
+
+.auth h2 {
+  font-size: 24px;
+  margin: 10px 0 7px;
+}
+
+.auth p {
+  font-size: 12px;
+  color: #8190a6;
+  line-height: 1.5;
+}
+
+.auth .field {
+  background: #fff;
+}
+
+.auth .authbottom {
+  text-align: center;
+  margin-top: 19px;
+}
+
+.auth .authbottom button {
+  border: 0;
+  background: none;
+  font-weight: 850;
+  color: var(--blue);
+  font-size: 12px;
+}
+
+.auth .guest {
+  margin-top: 12px;
+  background: transparent;
+  border: 0;
+  color: #596e8e;
+  font-size: 12px;
+  text-decoration: underline;
+  width: 100%;
+  padding: 10px;
+}
+
+.linegap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0;
+  color: #a2aec0;
+  font-size: 11px;
+}
+
+.linegap::before,.linegap::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e0e9f4;
+}
+
+.checkboxline {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin: 13px 0;
+  font-size: 11px;
+  color: #647c98;
+}
+
+/* ========== WELCOME / ONBOARDING: initial full-screen view. ========== */
+.intro {
+  background: linear-gradient(175deg,#061e40,#0c438f 78%,#196fd0);
+  color: white;
+  margin: -17px -23px -100px;
+  padding: 45px 29px 45px;
+  min-height: 800px;
+  position: relative;
+  overflow: hidden;
+}
+
+.intro .orb {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border: 1px solid #ffffff2e;
+  border-radius: 50%;
+  right: -202px;
+  top: 63px;
+  box-shadow: 0 0 0 55px #ffffff08,0 0 0 100px #ffffff07;
+}
+
+.intro .art {
+  display: grid;
+  place-items: center;
+  height: 260px;
+  position: relative;
+  margin-top: 24px;
+}
+
+.intro .art img {
+  height: 190px;
+  filter: drop-shadow(0 26px 28px #071b4390);
+}
+
+.intro h2 {
+  font-size: 37px;
+  letter-spacing: -1.6px;
+  line-height: 1.07;
+  margin: 14px 0;
+}
+
+.intro .desc {
+  font-size: 14px;
+  color: #bbd5fa;
+  line-height: 1.7;
+}
+
+.intro .intro-footer {
+  position: absolute;
+  bottom: 72px;
+  left: 30px;
+  right: 30px;
+}
+
+.intro .intro-footer .btn {
+  background: #fff;
+  color: #164b9d;
+  box-shadow: none;
+}
+
+.intro .intro-footer .secondary {
+  border: 0;
+  background: transparent;
+  color: #d7e7ff;
+  width: 100%;
+  margin-top: 15px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* ========== PROFILE SETTINGS: settings rows and text size. ========== */
+.option {
+  border: 1px solid #e1eaf6;
+  background: white;
+  border-radius: 14px;
+  padding: 13px 14px;
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.option span {
+  color: #8395aa;
+  font-weight: 550;
+}
+
+.profilecard {
+  background: linear-gradient(130deg,#142e60,#246dde);
+  border-radius: 18px;
+  color: white;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: #ffffff26;
+  font-size: 23px;
+}
+
+.profilecard strong {
+  display: block;
+}
+
+.profilecard small {
+  display: block;
+  font-size: 11px;
+  color: #d2e4fd;
+  margin-top: 5px;
+}
+
+.badge {
+  background: #e9faef;
+  color: #12835f;
+  border-radius: 30px;
+  padding: 7px 10px;
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-block;
+}
+
+/* ========== SMALL NOTIFICATIONS: temporary feedback messages. ========== */
+.toast {
+  position: absolute;
+  left: 25px;
+  right: 25px;
+  bottom: 86px;
+  padding: 12px 16px;
+  background: #18385f;
+  color: #fff;
+  border-radius: 13px;
+  z-index: 30;
+  font-size: 12px;
+  display: none;
+  box-shadow: 0 14px 28px #1f32495a;
+}
+
+.toast.show {
+  display: block;
+}
+
+body.large .screen {
+  font-size: 110%;
+}
+
+body.large .subtitle,body.large .tile p,body.large .lesson p,body.large .reason {
+  font-size: 14px;
+}
+
+body.large .feature strong {
+  font-size: 14px;
+}
+
+/* ========== RESPONSIVE DESIGN: adapt desktop layout to mobile screens. ========== */
+@media (max-width:860px) {
+  .desktop {
+    display: none;
+  }
+  .layout {
+    padding: 0;
+  }
+  .phone-wrap {
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .phone {
+    width: min(100vw,390px);
+    height: 100dvh;
+    min-height: 650px;
+    border-radius: 0;
+  }
+  .intro,.auth {
+    min-height: calc(100dvh - 30px);
+  }
+}
+
+/* ========== FORMER INLINE STYLES: now easy to edit here ========== */
+
+.desktop .desktop-kicker-gap { margin-top: 35px; }
+.desktop h1 .headline-blue { color: #286bed; }
+.intro .brand.welcome-brand-layer { position: relative; z-index: 1; }
+.intro .brand .welcome-word-white { color: white; }
+.intro .brand .welcome-word-mint { color: #7df4d8; }
+.intro .eyebrow.welcome-eyebrow-mint { color: #83f4d6; }
+.auth .forgot-note-align { margin-top: 10px; text-align: right; }
+.auth .forgot-note-muted { color: #8596ac; }
+.screen .title.home-title-size { font-size: 25px; }
+.screen .section-heading.sample-section-gap { margin-top: 24px; }
+.alert .eyebrow.result-eyebrow-neutral { color: inherit; }
+.screen .btn.check-again-gap { margin-top: 9px; }
+.alert .risk.help-warning-size { font-size: 20px; }

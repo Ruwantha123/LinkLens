@@ -1057,6 +1057,42 @@ body.large .feature strong {
   }
 }
 
+
+/* Team members section */
+.team-box {
+    background-color: white;
+    border: 1px solid #d7e4f4;
+    border-radius: 15px;
+    padding: 15px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.demo-note {
+    font-size: 11px;
+    color: #74829b;
+    margin-bottom: 15px;
+}
+
+.team-box h3 {
+    font-size: 16px;
+    color: #102445;
+    margin-bottom: 12px;
+}
+
+.team-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.team-list p {
+    font-size: 12px;
+    color: #4b6685;
+    margin: 0;
+}
+
+
 /* ========== FORMER INLINE STYLES: now easy to edit here ========== */
 
 .desktop .desktop-kicker-gap { margin-top: 35px; }
